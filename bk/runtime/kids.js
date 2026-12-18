@@ -29,14 +29,14 @@ function parseId(text) {
 const chosenId = pfp => kidId(pfp?.url);
 
 /**
- * Adds "Choose Bad Kid" to the sign-up profile screen (SetUsernameViewModel,
- * patched to call this once its picture is shown).
+ * Adds "Choose Bad Kid" to sign-up's picture step (SetPfpViewModel, patched to
+ * call this once its picture is shown), beside webapp's Randomize.
  *
- * @param {object} viewModel SetUsernameViewModel
+ * @param {object} viewModel SetPfpViewModel
  * @param {object} menuPage webapp's MenuPage
  */
 function mount(viewModel, menuPage) {
-  const refresh = document.getElementById(viewModel.regeneratePfpBtnId);
+  const refresh = document.getElementById(viewModel.randomizePfpBtnId);
   const body = document.querySelector('.set-username-screen-body');
   if (!refresh || !body) return;
 
@@ -226,12 +226,6 @@ function createPicker(host, {current, say, choose, viewport = null}) {
   return {open, close};
 }
 
-/** The profile is confirmed: the picture can't change any more. */
-function lock() {
-  document.getElementById('bk-kid-btn')?.remove();
-  document.getElementById('bk-kid-picker')?.remove();
-}
-
 // The player's own profile ---------------------------------------------------
 
 const EDIT_ID = 'bk-profile-pfp-edit-btn';
@@ -310,4 +304,4 @@ function mountProfile(viewModel, menuPage) {
   });
 }
 
-export const kids = Object.freeze({mount, lock, profileButtonHTML, mountProfile});
+export const kids = Object.freeze({mount, profileButtonHTML, mountProfile});
